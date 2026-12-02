@@ -6,6 +6,7 @@
   <title>Media Saver for Telegram Web: Save Full-Quality Media</title>
   <meta name="description" content="Free, open-source Chrome extension that saves photos, videos and stories from Telegram Web at full quality. Zero permissions, no servers, GPL-3.0.">
   <link rel="canonical" href="https://getmediasaver.vercel.app/">
+  <link rel="alternate" type="text/markdown" href="/index.md" title="Media Saver, as Markdown">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0B0D0C">
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
@@ -38,12 +39,15 @@
     "applicationSubCategory": "Browser extension",
     "operatingSystem": "Chrome 114 or newer, Edge, Brave, Arc, Opera, Vivaldi",
     "softwareVersion": "2.0.2",
+    "datePublished": "2026-12-02",
+    "dateModified": "2026-12-02",
     "license": "https://www.gnu.org/licenses/gpl-3.0.html",
     "isAccessibleForFree": true,
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
     "downloadUrl": "https://github.com/aman-tripathii/media-saver-for-telegram/releases/latest",
     "installUrl": "https://getmediasaver.vercel.app/#install",
     "url": "https://getmediasaver.vercel.app/",
+    "sameAs": ["https://github.com/aman-tripathii/media-saver-for-telegram"],
     "image": "https://getmediasaver.vercel.app/assets/og.jpg",
     "screenshot": "https://getmediasaver.vercel.app/assets/screenshot-1.jpg",
     "inLanguage": ["en", "hi", "es", "ru", "zh-CN"],
@@ -80,7 +84,7 @@
       <div class="hero-copy">
         <p class="kicker">Chrome extension for Telegram Web · Unofficial · Free</p>
         <h1 id="hero-title"><span class="w">Save</span> <span class="w">the</span> <span class="w accent">original.</span></h1>
-        <p class="lede">Telegram Web shows you a soft preview first. Media Saver waits for the real file, then saves it: one photo, a hundred selected messages, or a whole chat into one folder. It works in chats where saving is turned off.</p>
+        <p class="lede"><strong>Media Saver is a free, open-source Chrome extension that saves the photos, videos and stories you open on Telegram Web at full quality.</strong> Telegram shows a soft preview first; Media Saver waits for the real file, then saves it: one photo, a hundred selected messages, or a whole chat into one folder, even where saving is turned off.</p>
         <div class="actions">
           <a class="btn primary" id="download" href="https://github.com/aman-tripathii/media-saver-for-telegram/releases/latest" data-repo="aman-tripathii/media-saver-for-telegram">
             <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>
@@ -108,18 +112,30 @@
     <section class="preview" id="preview" aria-labelledby="preview-title">
       <header class="head">
         <p class="code-label"><span class="code">0001</span> The difference</p>
-        <h2 id="preview-title">A preview is <em>48 pixels.</em><br>The original is all of them.</h2>
-        <p class="sub">Chat bubbles hold a tiny preview until the real file arrives. Media Saver waits for the original, then checks every chunk as it streams to your disk. Drag to compare.</p>
+        <h2 id="preview-title">A preview is a guess.<br>The original is <em>the photo.</em></h2>
+        <p class="sub">Before a photo finishes loading, Telegram Web shows a blurred placeholder, then a reduced preview. Media Saver waits for the original file, then checks every chunk as it streams to your disk. Drag to compare a placeholder with the original.</p>
       </header>
       <div class="compare" id="compare">
         <img class="c-preview" src="/assets/photos/lake-dawn-preview.jpg" width="48" height="32" alt="">
-        <img class="c-original" src="/assets/photos/lake-dawn-full.jpg" width="1600" height="1066" loading="lazy" alt="A mountain lake at dawn, mist on the water, the peak reflected: the full-quality original.">
-        <span class="c-tag c-tag-l">Preview · 48 px</span>
-        <span class="c-tag c-tag-r">Original · 1600 px</span>
+        <picture><source srcset="/assets/photos/lake-dawn-full.avif" type="image/avif"><img class="c-original" src="/assets/photos/lake-dawn-full.jpg" width="1600" height="1066" loading="lazy" decoding="async" alt="A mountain lake at dawn, mist on the water, the peak reflected: the full-quality original."></picture>
+        <span class="c-tag c-tag-l">Placeholder</span>
+        <span class="c-tag c-tag-r">Original</span>
         <span class="c-handle" aria-hidden="true"></span>
         <label class="sr" for="compare-range">Compare the preview with the original</label>
         <input id="compare-range" type="range" min="0" max="100" value="50">
       </div>
+
+      <table class="versus">
+        <caption>Saving what is on screen, compared with Media Saver</caption>
+        <thead><tr><th scope="col"></th><th scope="col">Saving what is on screen</th><th scope="col">Media Saver</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">What you get</th><td>Whatever has loaded: a placeholder or a preview</td><td>The original file, once it has fully loaded</td></tr>
+          <tr><th scope="row">Large videos</th><td>Held in browser memory</td><td>Streamed to disk in checked 4 MB chunks</td></tr>
+          <tr><th scope="row">A stalled download</th><td>Can leave a partial file</td><td>Fails with a clear message, nothing half-written</td></tr>
+          <tr><th scope="row">Many files</th><td>One at a time</td><td>Select many, save into one folder in chat order</td></tr>
+          <tr><th scope="row">Browser permissions</th><td>Depends on the tool</td><td>None</td></tr>
+        </tbody>
+      </table>
     </section>
 
     <section class="demo" aria-labelledby="demo-title">
@@ -132,12 +148,12 @@
           <div class="chat">
             <div class="chat-head"><i></i><div><b>Travel 2026</b><small>1,284 members</small></div></div>
             <div class="bubble b1">
-              <img src="/assets/photos/lake-dawn.jpg" alt="" width="900" height="600">
+              <picture><source srcset="/assets/photos/lake-dawn.avif" type="image/avif"><img src="/assets/photos/lake-dawn.jpg" alt="" width="900" height="600" loading="lazy" decoding="async"></picture>
               <div class="hoverbar"><span class="hb hb-save"><svg viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></span><span class="hb"><svg viewBox="0 0 24 24"><path d="M14 5l6 6-6 6M20 11H9a5 5 0 0 0-5 5v3"/></svg></span></div>
               <p>The lake at dawn. <time>06:12</time></p>
             </div>
             <div class="bubble b2">
-              <img src="/assets/photos/desert-road.jpg" alt="" width="900" height="570">
+              <picture><source srcset="/assets/photos/desert-road.avif" type="image/avif"><img src="/assets/photos/desert-road.jpg" alt="" width="900" height="570" loading="lazy" decoding="async"></picture>
               <div class="hoverbar"><span class="hb hb-save"><svg viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></span><span class="hb"><svg viewBox="0 0 24 24"><path d="M14 5l6 6-6 6M20 11H9a5 5 0 0 0-5 5v3"/></svg></span></div>
               <p>Day three in the desert. <time>18:40</time></p>
             </div>
@@ -162,19 +178,19 @@
         </header>
         <div class="track">
           <article class="frame">
-            <div class="frame-img"><img class="develop" src="/assets/screenshot-1.jpg" width="1280" height="800" loading="lazy" alt="Telegram Web's photo viewer with three Media Saver buttons beside the viewer's own zoom and close buttons."></div>
+            <div class="frame-img"><picture><source srcset="/assets/screenshot-1.avif" type="image/avif"><img class="develop" src="/assets/screenshot-1.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="Telegram Web's photo viewer with three Media Saver buttons beside the viewer's own zoom and close buttons."></picture></div>
             <div class="frame-text"><span class="code">0003</span><h3>In the viewer</h3><p>Save, Save everything from here, and Send as a copy sit right beside Telegram's own buttons.</p></div>
           </article>
           <article class="frame">
-            <div class="frame-img"><img class="develop" src="/assets/screenshot-2.jpg" width="1280" height="800" loading="lazy" alt="A chat with a photo hovered: two small buttons, Save and Forward as a copy, in its corner."></div>
+            <div class="frame-img"><picture><source srcset="/assets/screenshot-2.avif" type="image/avif"><img class="develop" src="/assets/screenshot-2.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="A chat with a photo hovered: two small buttons, Save and Forward as a copy, in its corner."></picture></div>
             <div class="frame-text"><span class="code">0004</span><h3>Hover to save</h3><p>Every photo and video gets two small buttons when you point at it. No need to open it first.</p></div>
           </article>
           <article class="frame">
-            <div class="frame-img"><img class="develop" src="/assets/screenshot-3.jpg" width="1280" height="800" loading="lazy" alt="Two selected messages with Save selected and Forward selected in Telegram's selection bar, and the download manager saving two files."></div>
+            <div class="frame-img"><picture><source srcset="/assets/screenshot-3.avif" type="image/avif"><img class="develop" src="/assets/screenshot-3.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="Two selected messages with Save selected and Forward selected in Telegram's selection bar, and the download manager saving two files."></picture></div>
             <div class="frame-text"><span class="code">0005</span><h3>Select many, save once</h3><p>Pick a folder once. Every selected photo and video lands in it, numbered in chat order. Nothing is overwritten.</p></div>
           </article>
           <article class="frame">
-            <div class="frame-img"><img class="develop" src="/assets/screenshot-4.jpg" width="1280" height="800" loading="lazy" alt="The download manager holding files ready to send, with a Send to open chat button."></div>
+            <div class="frame-img"><picture><source srcset="/assets/screenshot-4.avif" type="image/avif"><img class="develop" src="/assets/screenshot-4.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="The download manager holding files ready to send, with a Send to open chat button."></picture></div>
             <div class="frame-text"><span class="code">0006</span><h3>Forward as a copy</h3><p>Collect from any chat, open another, press Send to open chat. It goes out as a new message, with no "Forwarded from" header.</p></div>
           </article>
         </div>
@@ -238,28 +254,32 @@
         <h2 id="faq-title">Before you install.</h2>
       </header>
       <div class="qa">
+        <details open>
+          <summary><h3>What is Media Saver?</h3></summary>
+          <p>Media Saver is a free, open-source Chrome extension for Telegram Web. It saves photos, videos, GIFs, stories and voice messages at their original quality, with buttons in Telegram's media viewer, on hover in a chat, and in the selection bar for saving many messages at once. It can also forward media to another chat as a new message. It requests no browser permissions, has no servers, and is licensed under the GNU GPL v3.0. It is not affiliated with Telegram.</p>
+        </details>
         <details>
-          <summary>Does it work in chats where saving is turned off?</summary>
+          <summary><h3>Does it work in chats where saving is turned off?</h3></summary>
           <p>Yes. Media Saver saves the photo, video, GIF, story or voice message you have open in Telegram Web, including in channels and groups that turn off saving. Please respect the people who share: only save what you have the right to keep.</p>
         </details>
         <details>
-          <summary>Why isn't it on the Chrome Web Store?</summary>
+          <summary><h3>Why isn't it on the Chrome Web Store?</h3></summary>
           <p>It is not listed yet, so you load it yourself from the GitHub release with Load unpacked. The release zip is built from the tagged source by GitHub Actions and published with a SHA-256 checksum.</p>
         </details>
         <details>
-          <summary>Does it update itself?</summary>
+          <summary><h3>Does it update itself?</h3></summary>
           <p>No. Extensions loaded with Load unpacked do not update automatically. When a new release comes out, download it and replace the folder. Watching the repository's releases on GitHub tells you when.</p>
         </details>
         <details>
-          <summary>Does it send my data anywhere?</summary>
+          <summary><h3>Does it send my data anywhere?</h3></summary>
           <p>No. It requests no browser permissions, has no servers, and makes no requests except to the media addresses Telegram's own page already uses. Files go only to your disk.</p>
         </details>
         <details>
-          <summary>Which browsers and Telegram versions work?</summary>
+          <summary><h3>Which browsers and Telegram versions work?</h3></summary>
           <p>Chrome 114 or newer, plus Edge, Brave, Arc, Opera and Vivaldi. Both Telegram Web apps work: web.telegram.org/a/ and web.telegram.org/k/. Firefox and Safari are not supported.</p>
         </details>
         <details>
-          <summary>Is it made by Telegram?</summary>
+          <summary><h3>Is it made by Telegram?</h3></summary>
           <p>No. Media Saver is an independent, open-source project. It is not affiliated with, endorsed by, or connected to Telegram.</p>
         </details>
       </div>
@@ -278,6 +298,7 @@
     <p><strong>Respect the people who share.</strong> Saving or re-sharing content can break a channel's rules, copyright or someone's privacy. Only save what you have the right to keep.</p>
     <p>Media Saver is an independent project, not affiliated with, endorsed by, or connected to Telegram. Free software under the <a href="https://github.com/aman-tripathii/media-saver-for-telegram/blob/main/LICENSE">GNU GPL v3.0</a>; the name and icon are not covered by the licence. <a href="https://github.com/aman-tripathii/media-saver-for-telegram/blob/main/PRIVACY.md">Extension privacy policy</a>.</p>
     <p>This page has no cookies, analytics or trackers; it asks GitHub's API once for the newest version. Photos: CC0, <a href="https://github.com/aman-tripathii/media-saver-for-telegram/blob/main/design/photos/SOURCES.md">sources</a>. Type: Big Shoulders Display and Martian Mono, SIL Open Font License.</p>
+    <p class="byline">Made by <a href="https://github.com/aman-tripathii">Aman Tripathi</a>. Version 2.0.2 · published <time datetime="2026-12-02">2 December 2026</time> · last updated <time datetime="2026-12-02">2 December 2026</time>.</p>
   </footer>
 </body>
 </html>

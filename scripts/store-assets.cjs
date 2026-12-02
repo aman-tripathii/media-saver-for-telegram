@@ -1,5 +1,5 @@
 // Renders the Chrome Web Store images from the real extension running on a
-// neutral mock chat (no Telegram branding, no real photos):
+// neutral mock chat (no Telegram branding; CC0 photos from design/photos/):
 //   store/assets/screenshot-1..5.jpg  1280x800  (JPEG: the store rejects alpha)
 //   store/assets/promo-small.jpg      440x280
 //   store/assets/promo-marquee.jpg    1400x560
@@ -14,17 +14,15 @@ const out = path.join(root, "store", "assets");
 fs.mkdirSync(out, { recursive: true });
 const logo = fs.readFileSync(path.join(root, "design", "logo.svg"), "utf8");
 
-// Simple landscape art in a few palettes, used as the "photos".
-const art = (a, b, c, d) => `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice">
-  <rect width="400" height="250" fill="${a}"/><circle cx="300" cy="70" r="28" fill="${d}" opacity=".85"/>
-  <path d="M0 150Q80 70 160 140T400 100V250H0Z" fill="${b}"/><path d="M0 195Q110 120 230 190T400 150V250H0Z" fill="${c}"/>
-  <path d="M0 232L120 190L210 250H0Z" fill="${b}" opacity=".7"/></svg>`;
+// The "photos" in the mock chats: CC0 photographs in design/photos/ (sources
+// and licence in design/photos/SOURCES.md), passed to the page as base64.
+const photo = (name) => fs.readFileSync(path.join(root, "design", "photos", `${name}.jpg`)).toString("base64");
 const ART = {
-  dunes: art("#E9D9B8", "#C9A56E", "#8C6A43", "#FFF4DA"),
-  lake: art("#CFE0E3", "#7FA6A8", "#3E6B6E", "#F7F1D8"),
-  forest: art("#DCE5CF", "#8FA77C", "#4B6A45", "#F4EFD6"),
-  dusk: art("#F2C9A8", "#B97F6A", "#5E4A55", "#FFE8C8"),
-  snow: art("#E8EEF2", "#AFC0CC", "#6F8796", "#FFFFFF"),
+  dunes: photo("desert-road"),
+  lake: photo("lake-dawn"),
+  forest: photo("forest-falls"),
+  dusk: photo("beach-dusk"),
+  snow: photo("alpenglow"),
 };
 
 const CHAT_CSS = `
@@ -74,8 +72,9 @@ const cursor = (x, y) => `<svg class="cursor" style="left:${x}px;top:${y}px" vie
 // treats it as real media), and helpers to seed the download manager.
 function prepare(artMap) {
   const urlFor = {};
-  for (const [name, svg] of Object.entries(artMap)) {
-    urlFor[name] = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+  for (const [name, base64] of Object.entries(artMap)) {
+    const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
+    urlFor[name] = URL.createObjectURL(new Blob([bytes], { type: "image/jpeg" }));
   }
   document.querySelectorAll("[data-art]").forEach((box) => { box.querySelector("img").src = urlFor[box.dataset.art]; });
   window.artUrl = urlFor;

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Media Saver for Telegram Web (Unofficial): save photos and videos at full quality</title>
+  <meta name="description" content="A free, open-source Chrome extension that saves photos, videos, stories and voice messages from Telegram Web at full quality. Zero permissions. No servers. GPL-3.0.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#E8E7DE" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1B201C" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Media Saver for Telegram Web (Unofficial)">
+  <meta property="og:description" content="Save photos, videos and stories from Telegram Web at full quality. Zero permissions, no servers, open source.">
+  <meta property="og:image" content="/assets/promo-marquee.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#install">Skip to install steps</a>
+
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Media Saver, home">
+      <img src="/assets/logo.svg" width="36" height="36" alt="">
+      <span>Media Saver <em>for Telegram Web</em></span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#install">Install</a>
+      <a href="#ledger">Privacy</a>
+      <a href="https://github.com/aman-tripathii/media-saver-for-telegram" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="kicker">Chrome extension · Unofficial · Free</p>
+        <h1 id="hero-title">Keep the photos and videos you see on Telegram&nbsp;Web.</h1>
+        <p class="lede">Hover any photo or video and press Save. Select a hundred messages and save them into one folder, in chat order, at the original quality. Works in chats where saving is turned off.</p>
+
+        <div class="actions">
+          <a class="button primary" id="download" href="https://github.com/aman-tripathii/media-saver-for-telegram/releases/latest" data-repo="aman-tripathii/media-saver-for-telegram">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="download-label">Download the latest .zip</span>
+          </a>
+          <a class="button ghost" href="https://github.com/aman-tripathii/media-saver-for-telegram" rel="noopener">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="m8 7-5 5 5 5m8-10 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Read the source
+          </a>
+        </div>
+        <p class="meta" id="download-meta">Zero permissions · No servers · GPL-3.0 · Chrome 114+</p>
+      </div>
+
+      <figure class="print print-hero film">
+        <video id="hero-film" width="1280" height="720" muted loop playsinline preload="metadata" poster="/assets/hero-poster.jpg"
+          aria-label="A short silent film: the Media Saver logo rendered as a glass tile. Photos fly into it one by one, the download arrow inside lights up for each, and the parts float apart and snap back together.">
+          <source src="/assets/hero.mp4" type="video/mp4">
+        </video>
+        <figcaption><span>0000</span> keep-what-you-see.mp4 <button class="film-toggle" type="button" id="film-toggle" hidden>Pause</button></figcaption>
+      </figure>
+    </section>
+
+    <section class="demo" aria-labelledby="demo-title">
+      <header class="section-head">
+        <p class="label">Watch a save</p>
+        <h2 id="demo-title">One hover, one click, the original file.</h2>
+      </header>
+      <figure class="stage-wrap">
+        <div class="stage" aria-hidden="true">
+          <div class="chat">
+            <div class="chat-head"><i></i><div><b>Travel 2026</b><small>1,284 members</small></div></div>
+            <div class="bubble b1">
+              <img src="/assets/photos/lake-dawn.jpg" alt="" width="900" height="600">
+              <div class="hoverbar"><span class="hb hb-save"><svg viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></span><span class="hb"><svg viewBox="0 0 24 24"><path d="M14 5l6 6-6 6M20 11H9a5 5 0 0 0-5 5v3"/></svg></span></div>
+              <p>The lake at dawn. <time>06:12</time></p>
+            </div>
+            <div class="bubble b2">
+              <img src="/assets/photos/desert-road.jpg" alt="" width="900" height="570">
+              <div class="hoverbar"><span class="hb hb-save"><svg viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></span><span class="hb"><svg viewBox="0 0 24 24"><path d="M14 5l6 6-6 6M20 11H9a5 5 0 0 0-5 5v3"/></svg></span></div>
+              <p>Day three in the desert. <time>18:40</time></p>
+            </div>
+          </div>
+          <div class="manager">
+            <div class="mgr-head"><img src="/assets/logo.svg" alt="" width="28" height="28"><div><b>Media Saver</b><small>Download manager</small></div></div>
+            <p class="mgr-label">Download queue</p>
+            <div class="row r1"><span class="thumb t1"></span><div class="row-text"><b>0001 - lake-dawn.jpg</b><span class="bar"><i></i></span><small class="st st-run">2.4 MB · 4.1 MB/s · Downloading</small><small class="st st-done">2.4 MB · Saved</small></div><span class="tick"></span></div>
+            <div class="row r2"><span class="thumb t2"></span><div class="row-text"><b>0002 - desert-road.jpg</b><span class="bar"><i></i></span><small class="st st-run">3.1 MB · 4.6 MB/s · Downloading</small><small class="st st-done">3.1 MB · Saved</small></div><span class="tick"></span></div>
+          </div>
+          <svg class="pointer" viewBox="0 0 24 24"><path d="M4 2l15 11-7 1-3 7z"/></svg>
+        </div>
+        <figcaption class="stage-caption">Point at a photo in any chat, press Save, and the original lands in your Downloads, numbered and checked. Photos: CC0, from <a href="https://github.com/aman-tripathii/media-saver-for-telegram/blob/main/design/photos/SOURCES.md">StockSnap via Openverse</a>.</figcaption>
+      </figure>
+    </section>
+
+    <section class="why" aria-labelledby="why-title">
+      <h2 id="why-title" class="label">Why a zip and not the Chrome Web Store?</h2>
+      <p>Media Saver is not on the Chrome Web Store yet. You install it yourself from the release on GitHub, the same files you can read in the repository, checked by a published SHA-256 checksum. It takes under a minute. One catch: extensions loaded this way do not update on their own, so <a href="https://github.com/aman-tripathii/media-saver-for-telegram/releases">watch the releases</a> and replace the folder when a new version comes out.</p>
+    </section>
+
+    <section class="install" id="install" aria-labelledby="install-title">
+      <header class="section-head">
+        <p class="label">Install</p>
+        <h2 id="install-title">Three steps, about a minute.</h2>
+      </header>
+      <ol class="steps">
+        <li>
+          <span class="step-no" aria-hidden="true">01</span>
+          <h3>Download and unzip</h3>
+          <p>Get <a href="https://github.com/aman-tripathii/media-saver-for-telegram/releases/latest" data-latest>the latest release</a> and unzip it somewhere you will keep it, such as your Documents folder. Chrome loads the extension from that folder, so do not delete it.</p>
+        </li>
+        <li>
+          <span class="step-no" aria-hidden="true">02</span>
+          <h3>Open Chrome's extensions page</h3>
+          <p>Paste this into the address bar, then turn on <strong>Developer mode</strong> in the top-right corner.</p>
+          <div class="copy-row">
+            <code id="ext-url">chrome://extensions</code>
+            <button class="copy" type="button" data-copy="ext-url">Copy</button>
+          </div>
+        </li>
+        <li>
+          <span class="step-no" aria-hidden="true">03</span>
+          <h3>Load the folder</h3>
+          <p>Click <strong>Load unpacked</strong> and choose the unzipped folder. Open <a href="https://web.telegram.org">web.telegram.org</a> and hover a photo: the Save button is there.</p>
+        </li>
+      </ol>
+      <p class="fineprint">Edge, Brave, Arc, Opera and Vivaldi work the same way. Firefox and Safari are not supported.</p>
+    </section>
+
+    <section class="sheet" aria-labelledby="sheet-title">
+      <header class="section-head">
+        <p class="label">What it does</p>
+        <h2 id="sheet-title">Built around the way you already use Telegram.</h2>
+      </header>
+
+      <div class="prints">
+        <div class="note">
+          <h3>Full quality, in the viewer</h3>
+          <p>Open any photo or video and three buttons join Telegram's own toolbar: Save, Save everything from here, and Send as a copy. Media Saver waits for the original, never the preview.</p>
+        </div>
+        <figure class="print tilt-r">
+          <img src="/assets/screenshot-1.jpg" width="1280" height="800" loading="lazy" alt="Telegram Web's photo viewer showing a mountain lake at dawn, with three Media Saver buttons beside the viewer's own zoom and close buttons.">
+          <figcaption><span>0001</span> save-at-full-quality.jpg</figcaption>
+        </figure>
+
+        <figure class="print tilt-l">
+          <img src="/assets/screenshot-2.jpg" width="1280" height="800" loading="lazy" alt="A chat with a photo hovered. Two small buttons, Save and Forward as a copy, sit in its corner.">
+          <figcaption><span>0002</span> hover-to-save.jpg</figcaption>
+        </figure>
+        <div class="note">
+          <h3>Hover, save</h3>
+          <p>Every photo and video in a chat gets two small buttons when you point at it: Save, and Forward as a copy. No need to open it first.</p>
+        </div>
+
+        <div class="note">
+          <h3>Select many, save once</h3>
+          <p>Select messages the usual way and press <em>Save selected</em>. Pick a folder once and the files arrive numbered in chat order. Existing files are never overwritten.</p>
+        </div>
+        <figure class="print tilt-r">
+          <img src="/assets/screenshot-3.jpg" width="1280" height="800" loading="lazy" alt="Two selected messages with Save selected and Forward selected buttons in Telegram's selection bar, and the download manager showing two files in progress.">
+          <figcaption><span>0003</span> select-many-save-once.jpg</figcaption>
+        </figure>
+
+        <figure class="print tilt-l">
+          <img src="/assets/screenshot-4.jpg" width="1280" height="800" loading="lazy" alt="Media Saver's panel showing files ready to send, with a Send to open chat button.">
+          <figcaption><span>0004</span> forward-as-a-copy.jpg</figcaption>
+        </figure>
+        <div class="note">
+          <h3>Forward as a copy</h3>
+          <p>Collect items from any chat, open another one and press <em>Send to open chat</em>. Telegram's own send dialog opens with the files attached. They go out as a new message, without a "Forwarded from" header.</p>
+        </div>
+      </div>
+
+      <ul class="facts">
+        <li><strong>Full quality.</strong> Telegram shows a small preview first. Media Saver waits for the original.</li>
+        <li><strong>No broken files.</strong> Large videos stream to disk in checked 4 MB chunks. A stalled download fails with a clear message.</li>
+        <li><strong>Save everything from here.</strong> One button walks the viewer through a chat's media and saves each item.</li>
+        <li><strong>Both Telegram Web apps,</strong> <code>/a/</code> and <code>/k/</code>, light and dark, in English, हिन्दी, Español, Русский and 简体中文.</li>
+      </ul>
+    </section>
+
+    <section class="ledger" id="ledger" aria-labelledby="ledger-title">
+      <header class="section-head">
+        <p class="label">Privacy ledger</p>
+        <h2 id="ledger-title">What it asks for: nothing.</h2>
+      </header>
+      <div class="ledger-grid">
+        <dl>
+          <div><dt>Browser permissions</dt><dd>None. The manifest has no <code>permissions</code> entry, and the build fails if one is added.</dd></div>
+          <div><dt>Sites it runs on</dt><dd><code>web.telegram.org</code>, <code>webk.telegram.org</code> and <code>webz.telegram.org</code>. Nowhere else.</dd></div>
+          <div><dt>Network requests</dt><dd>Only the media addresses Telegram's own page already uses, for the file you chose. No analytics, no telemetry, no update checks.</dd></div>
+          <div><dt>What it reads</dt><dd>The photo, video or voice message on screen, and your browser language. Never your messages, contacts, cookies or session.</dd></div>
+          <div><dt>What it stores</dt><dd>Two settings on Telegram's site, only if you change them: your language and the panel's corner.</dd></div>
+          <div><dt>Where files go</dt><dd>Your own disk. A file or folder you chose, or your Downloads folder.</dd></div>
+        </dl>
+        <figure class="print tilt-r small">
+          <img src="/assets/screenshot-5.jpg" width="1280" height="800" loading="lazy" alt="Media Saver in Telegram Web's light theme, with a note listing zero permissions and no data collected.">
+          <figcaption><span>0005</span> private-by-design.jpg</figcaption>
+        </figure>
+      </div>
+      <p class="verify">Every release zip is built by GitHub Actions from the tagged commit and published with its SHA-256 checksum, so you can unzip it and compare it with <a href="https://github.com/aman-tripathii/media-saver-for-telegram/tree/main/extension">the source</a>. About 2,100 lines in 15 files, no build step, no minifier.</p>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <h2 id="closing-title">Free, open, yours to read.</h2>
+      <div class="actions">
+        <a class="button primary" href="https://github.com/aman-tripathii/media-saver-for-telegram/releases/latest" data-latest>Download the latest .zip</a>
+        <a class="button ghost" href="https://github.com/aman-tripathii/media-saver-for-telegram/issues/new/choose" rel="noopener">Report a bug or suggest a feature</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <p><strong>Respect the people who share.</strong> Saving or re-sharing content can break a channel's rules, copyright or someone's privacy. Only save what you have the right to keep.</p>
+    <p>Media Saver is an independent project. It is not affiliated with, endorsed by, or connected to Telegram. Free software under the <a href="https://github.com/aman-tripathii/media-saver-for-telegram/blob/main/LICENSE">GNU GPL v3.0</a>; the name and icon are not covered by the licence. <a href="https://github.com/aman-tripathii/media-saver-for-telegram/blob/main/PRIVACY.md">Extension privacy policy</a>.</p>
+    <p>This page has no cookies, analytics or trackers. It makes one request to GitHub's API to find the newest version for the download button.</p>
+  </footer>
+</body>
+</html>

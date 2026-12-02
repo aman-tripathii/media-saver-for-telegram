@@ -1,0 +1,24 @@
+# Media Saver for Telegram Web (Unofficial)
+
+> A free, open-source (GPL-3.0) Chrome extension that saves photos, videos, GIFs, stories and voice messages from Telegram Web at their original quality. It requests no browser permissions, has no servers, and collects no data.
+
+Media Saver works on web.telegram.org/a/ and web.telegram.org/k/, including chats where saving is turned off. It waits for the full-quality original instead of Telegram's preview and streams large files to disk in checked 4 MB chunks. It is not affiliated with Telegram.
+
+## Features
+
+- Hover save: two buttons, Save and Forward as a copy, appear on any photo or video in a chat.
+- Viewer buttons: Save, Save everything from here (walks a chat's media into one folder), and Send as a copy, next to Telegram's own buttons.
+- Select many, save once: Save selected and Forward selected join Telegram's selection bar; files are numbered in chat order and never overwritten.
+- Forward as a copy: collected items are attached to Telegram's own send dialog in another chat, with no "Forwarded from" header.
+- Download manager with progress, speed, cancel and retry; five languages (English, Hindi, Spanish, Russian, Simplified Chinese).
+
+## Install
+
+Not on the Chrome Web Store yet. Download the latest release zip, unzip it, open chrome://extensions, turn on Developer mode, click Load unpacked and choose the folder. Works in Chrome 114+, Edge, Brave, Arc, Opera and Vivaldi. Not Firefox or Safari. Loaded this way it does not update automatically.
+
+## Links
+
+- [Website](https://getmediasaver.vercel.app/)
+- [Latest release](https://github.com/aman-tripathii/media-saver-for-telegram/releases/latest)
+- [Source code](https://github.com/aman-tripathii/media-saver-for-telegram)
+- [Privacy policy](https://github.com/aman-tripathii/media-saver-for-telegram/blob/main/PRIVACY.md)

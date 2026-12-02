@@ -1,0 +1,5 @@
+# Media Saver website. Everything here is public; crawlers, including AI search, are welcome.
+User-agent: *
+Allow: /
+
+Sitemap: https://getmediasaver.vercel.app/sitemap.xml

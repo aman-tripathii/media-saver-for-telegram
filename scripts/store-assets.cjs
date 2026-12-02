@@ -1,9 +1,8 @@
 // Renders the Chrome Web Store images from the real extension running on a
 // neutral mock chat (no Telegram branding; CC0 photos from design/photos/):
 //   store/assets/screenshot-1..5.jpg  1280x800  (JPEG: the store rejects alpha)
-//   store/assets/promo-small.jpg      440x280
-//   store/assets/promo-marquee.jpg    1400x560
 //   store/assets/store-icon-128.png   96px artwork on a 128px transparent canvas
+// The promo tiles and the link-preview image come from scripts/brand-assets.cjs.
 // Run: node scripts/store-assets.cjs   (CHROME_PATH may point at an installed Chrome)
 const fs = require("node:fs");
 const path = require("node:path");
@@ -203,26 +202,6 @@ const scenes = [
     await page.close();
     console.log(`store/assets/${scene.file}`);
   }
-
-  const tile = async (file, width, height, html) => {
-    const page = await browser.newPage({ viewport: { width, height } });
-    await page.setContent(`<style>*{box-sizing:border-box}body{margin:0;width:${width}px;height:${height}px;overflow:hidden;
-      font-family:-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(circle at 80% 10%,#2C3A2D,#1B201C 65%);color:#F0EFE7}</style>${html}`);
-    await page.screenshot({ path: path.join(out, file), type: "jpeg", quality: 94 });
-    await page.close();
-    console.log(`store/assets/${file}`);
-  };
-  await tile("promo-small.jpg", 440, 280, `<div style="padding:36px 34px;display:flex;flex-direction:column;height:100%">
-    <div style="width:64px;height:64px">${logo.replace("<svg ", '<svg width="64" height="64" ')}</div>
-    <div style="margin-top:auto;font-size:30px;font-weight:700;letter-spacing:-.01em">Media Saver</div>
-    <div style="margin-top:6px;font-size:16px;color:#ADBF9D">Save Telegram Web media at full quality</div></div>`);
-  await tile("promo-marquee.jpg", 1400, 560, `<div style="display:flex;align-items:center;gap:56px;height:100%;padding:0 110px">
-    <div style="width:220px;height:220px;flex:none">${logo.replace("<svg ", '<svg width="220" height="220" ')}</div>
-    <div><div style="font-size:64px;font-weight:700;letter-spacing:-.02em">Media Saver</div>
-    <div style="margin-top:10px;font-size:28px;color:#ADBF9D">Save. Organize. Share.</div>
-    <div style="margin-top:34px;display:flex;gap:12px;flex-wrap:wrap;font-size:19px;color:#C8D1C2">
-      ${["Full quality", "Hover to save", "Multi-select", "Send as copy", "Zero permissions"].map((f) =>
-        `<span style="padding:9px 16px;border:1px solid #3D483E;border-radius:999px;background:#252C27">${f}</span>`).join("")}</div></div></div>`);
 
   const page = await browser.newPage({ viewport: { width: 128, height: 128 } });
   await page.setContent(`<style>html,body{margin:0;background:transparent}div{padding:16px}svg{display:block;width:96px;height:96px}</style><div>${logo}</div>`);

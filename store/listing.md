@@ -75,5 +75,5 @@ Screenshots show the real extension running on a neutral mock chat. The photos i
 
 ## Links
 
-- Homepage URL: `https://media-saver-for-telegram.vercel.app`
+- Homepage URL: `https://getmediasaver.vercel.app`
 - Support URL: `https://github.com/aman-tripathii/media-saver-for-telegram/issues`

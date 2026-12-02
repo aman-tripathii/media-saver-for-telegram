@@ -1,5 +1,32 @@
-# Media Saver website. Everything here is public; crawlers, including AI search, are welcome.
+# Media Saver website. Everything here is public. Search engines, AI search and
+# AI assistants are welcome to read, cite and learn from it.
+# Content-Signal: a stated preference (Content Signals Policy, CC0), not enforcement.
+
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+
+# AI search and answer engines (cite the page in answers)
+User-agent: OAI-SearchBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+
+# Assistants fetching the page because a person asked
+User-agent: ChatGPT-User
+User-agent: Claude-User
+User-agent: Perplexity-User
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+
+# Model training crawlers
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 Sitemap: https://getmediasaver.vercel.app/sitemap.xml

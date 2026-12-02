@@ -1,6 +1,6 @@
 # Privacy
 
-Media Saver for Telegram Web collects nothing and sends nothing anywhere.
+Media Saver, the Chrome extension for Telegram Web, collects nothing and sends nothing anywhere.
 
 ## What the extension can access
 

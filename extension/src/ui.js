@@ -1,4 +1,4 @@
-// Media Saver for Telegram Web
+// Media Saver: saves media from Telegram Web
 // SPDX-License-Identifier: GPL-3.0-only
 //
 // Design tokens, icons, theme and placement for the extension's own isolated

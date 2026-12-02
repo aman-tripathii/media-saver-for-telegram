@@ -1,4 +1,4 @@
-// Media Saver for Telegram Web
+// Media Saver: saves media from Telegram Web
 // SPDX-License-Identifier: GPL-3.0-only
 //
 // The download queue. A job fetches one file into one target:

@@ -1,8 +1,8 @@
-# Media Saver for Telegram Web (Unofficial)
+# Media Saver
 
 **Media Saver is a free, open-source Chrome extension that saves the photos, videos and stories you open on Telegram Web at full quality.** It requests no browser permissions, has no servers, and is licensed under the GNU GPL v3.0. It is not affiliated with Telegram.
 
-Version 2.0.2 · published 2 December 2026 · last updated 2 December 2026 · made by [Aman Tripathi](https://github.com/aman-tripathii)
+Version 2.0.3 · published 2 December 2026 · last updated 2 December 2026 · made by [Aman Tripathi](https://github.com/aman-tripathii)
 
 - Download: <https://github.com/aman-tripathii/media-saver-for-telegram/releases/latest>
 - Source code: <https://github.com/aman-tripathii/media-saver-for-telegram>

@@ -1,6 +1,6 @@
 {
   "name": "media-saver-for-telegram",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "private": true,
   "description": "Chrome extension that saves media from Telegram Web, with batch download and forward as a copy.",
   "license": "GPL-3.0-only",

@@ -43,7 +43,7 @@ export function makeStudio(renderer, scene) {
     if (sw.I > 0) {   // the strip travels left to right along an arc in front of the camera (camera space → world space: the caller supplies the azimuth)
       const a = sw.az + sw.x * 1.35, r = 170;
       L.sweep.position.set(Math.sin(a) * r, 30 + (sw.y || 0), Math.cos(a) * r); L.sweep.lookAt(0, 0, 0); L.sweep.rotateZ(sw.tilt || 0);
-      L.sweep.material.color.setRGB(sw.I, sw.I, sw.I);
+      if (sw.col) L.sweep.material.color.copy(sw.col).multiplyScalar(sw.I); else L.sweep.material.color.setRGB(sw.I, sw.I, sw.I);
     }
     const au = o.aura || { I: 0 };
     L.aura.visible = au.I > 0; if (au.I > 0) L.aura.material.color.copy(au.col).multiplyScalar(au.I);

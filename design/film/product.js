@@ -111,13 +111,42 @@ export function makeSaver(photoTex) {
   const glow = new THREE.PointLight(ACC_A.clone(), 0, 60, 2); glow.position.set(0, -2, 6); body.add(glow);
 
   // Prints: they fly in and stack inside the tile, behind the arrow (opaque, so the glass refracts them)
+  // "Develop": every print arrives as Telegram's soft preview and resolves into the original.
+  // The preview is the photo shrunk to 24 px and magnified back (linear filtering = blur),
+  // desaturated and darkened; uDev blends it into the full photo in both the diffuse and the
+  // emissive lookup (the print is lit from within like a lightbox transparency).
+  const previewOf = (tex) => {
+    const img = tex.image, w = 24, h = Math.max(1, Math.round(24 * img.height / img.width));
+    const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; return t;
+  };
   const prints = photoTex.map((tex, i) => {
-    // lit from within like a lightbox transparency, so the photo reads through the glass in a dark studio
     const m = new THREE.MeshPhysicalMaterial({ color: '#7a7a7a', map: tex, emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: .8, roughness: .32, clearcoat: 1, clearcoatRoughness: .08, envMapIntensity: .5 });
+    const U = { uPrev: { value: previewOf(tex) }, uDev: { value: 1 } };
+    m.userData.U = U;
+    const DEV = `vec4 devMix(vec4 full, vec2 uv) {
+        vec4 p = texture2D(uPrev, uv); float l = dot(p.rgb, vec3(.299, .587, .114));
+        p.rgb = mix(vec3(l), p.rgb, .25) * .55;
+        return mix(p, full, smoothstep(0., 1., uDev)); }`;
+    m.onBeforeCompile = sh => {
+      Object.assign(sh.uniforms, U);
+      sh.fragmentShader = sh.fragmentShader
+        .replace('#include <common>', `#include <common>\nuniform sampler2D uPrev; uniform float uDev;\n${DEV}`)
+        .replace('#include <map_fragment>', `#ifdef USE_MAP
+          vec4 sampledDiffuseColor = devMix(texture2D(map, vMapUv), vMapUv);
+          diffuseColor *= sampledDiffuseColor;
+        #endif`)
+        .replace('#include <emissivemap_fragment>', `#ifdef USE_EMISSIVEMAP
+          vec4 emissiveColor = devMix(texture2D(emissiveMap, vEmissiveMapUv), vEmissiveMapUv);
+          totalEmissiveRadiance *= emissiveColor.rgb;
+        #endif`);
+    };
+    m.customProgramCacheKey = () => 'print-develop';
     const border = new THREE.MeshPhysicalMaterial({ color: '#d9d6cc', emissive: '#f4f2ea', emissiveIntensity: .18, roughness: .5, envMapIntensity: .6 });
     const g = new THREE.Group();
     const frame = new THREE.Mesh(printGeo(26, 18.5, 1.2), border); frame.position.z = -.05; g.add(frame);
     const img = new THREE.Mesh(printGeo(24, 16.5, .7), m); img.position.z = .2; g.add(img);
+    g.userData.dev = U.uDev;
     root.add(g);
     return g;
   });

@@ -60,7 +60,7 @@ npm test
 
 ## Design
 
-Colours, radii and spacing are the tokens at the top of `extension/src/ui.js`, scoped to each widget's Shadow DOM. Change a token there, not in a component. `npm test` checks WCAG AA contrast for text and buttons in both themes. The logo source is `design/logo.svg` (and `design/logo-16.svg` for the toolbar size); run `node scripts/render-icons.cjs` after changing either.
+Colours, radii and spacing are the tokens at the top of `extension/src/ui.js`, scoped to each widget's Shadow DOM. Change a token there, not in a component. `npm test` checks WCAG AA contrast for text and buttons in both themes. The logo source is `design/logo.svg` (and `design/logo-16.svg` for the toolbar size); run `node scripts/render-icons.cjs` after changing either. Store screenshots come from `node scripts/store-assets.cjs`; the link-preview image (`site/assets/og.jpg`) and the store promo tiles from `node scripts/brand-assets.cjs`, which uses the site's fonts and `design/film/still.jpg`.
 
 ## Translations
 

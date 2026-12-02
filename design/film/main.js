@@ -14,6 +14,7 @@ const T = {
   front: [12.0, 12.5, 13.0, 13.5, 14.0, 14.5, 15.0, 15.5],   // steady pulse on every beat in the hero shot
   fade: [19.3, 20],
 };
+const SAFELIGHT = new THREE.Color('#ff8a3d');   // the site's edge-code amber
 const SHOTS = [[0, 4, 'dark'], [4, 8, 'prints'], [8, 12, 'explode'], [12, 16, 'front'], [16, 20, 'end']];
 const shotAt = t => SHOTS.find(s => t >= s[0] && t < s[1]) || SHOTS[SHOTS.length - 1];
 
@@ -79,6 +80,8 @@ function placePrints(t, mode, e) {
     }
     g.visible = vis; if (!vis) return;
     g.position.copy(p); g.rotation.set(rx, ry, rz);
+    // develop: a soft preview in flight, resolving into the original as the arrow fires on landing
+    g.userData.dev.value = mode === 'fly' ? ss(seg(t, T.arrive[i] + .3, T.arrive[i] + 1.1)) : 1;
   });
 }
 
@@ -95,8 +98,8 @@ function frame(t) {
       const amb = ss(seg(t, .9, 3.5));
       Object.assign(envO, { left: .08 * amb, right: .08 * amb, top: .04 * amb, front: 0, back: .14 * amb });
       const s1 = SW(t, ...T.sweep1), s2 = SW(t, ...T.sweep2);
-      if (s1 != null) sweep = { x: lerp(-1, 1, s1), I: 7 * Math.sin(s1 * Math.PI) };
-      if (s2 != null) sweep = { x: lerp(1, -1, s2), I: 7 * Math.sin(s2 * Math.PI), tilt: .25 };
+      if (s1 != null) sweep = { x: lerp(-1, 1, s1), I: 6 * Math.sin(s1 * Math.PI), col: SAFELIGHT };
+      if (s2 != null) sweep = { x: lerp(1, -1, s2), I: 6 * Math.sin(s2 * Math.PI), tilt: .25, col: SAFELIGHT };
       saver.root.rotation.y = -.42;
       pos = HOME.clone().add(V(34, 8, 104).lerp(V(28, 6, 92), eio(u))); fov = 30; aper = 150; bg = 0; spot = 0;
       backGlow = .05 * amb; mode = 1; placePrints(t, 'empty', 0); break;

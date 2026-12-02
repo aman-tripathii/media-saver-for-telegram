@@ -1,4 +1,4 @@
-// Media Saver for Telegram Web
+// Media Saver: saves media from Telegram Web
 // SPDX-License-Identifier: GPL-3.0-only
 //
 // Media inside the chat (as opposed to the viewer): what is under the pointer,

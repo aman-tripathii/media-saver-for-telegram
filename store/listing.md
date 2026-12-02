@@ -2,11 +2,13 @@
 
 Copy each field into the Developer Dashboard (Store listing tab).
 
-## Name (41 of 75 characters)
+## Name (11 of 75 characters)
 
 ```
-Media Saver for Telegram Web (Unofficial)
+Media Saver
 ```
+
+The name leaves out "Telegram" on purpose: Telegram's API terms ask third-party apps not to put "Telegram" in their title unless it is preceded by "Unofficial" (https://core.telegram.org/api/terms). Telegram appears only descriptively, in the summary and description, with a clear "not affiliated" line.
 
 ## Summary (130 of 132 characters)
 
@@ -55,7 +57,7 @@ Both versions of Telegram Web (web.telegram.org/k and web.telegram.org/a), light
 
 Please respect the people who share content. Only save what you have the right to keep.
 
-Media Saver is an independent project and is not affiliated with, endorsed by, or connected to Telegram.
+Media Saver is an independent, open-source project. It is not affiliated with, endorsed by, or connected to Telegram.
 ```
 
 ## Images (all in `store/assets/`)

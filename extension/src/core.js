@@ -1,4 +1,4 @@
-// Media Saver for Telegram Web
+// Media Saver: saves media from Telegram Web
 // SPDX-License-Identifier: GPL-3.0-only
 //
 // Shared namespace, settings and small helpers. Every file in src/ adds one
@@ -6,7 +6,7 @@
 (() => {
   "use strict";
   const MS = (globalThis[Symbol.for("media-saver")] ??= {});
-  MS.version = "2.0.2"; // keep equal to manifest.json; scripts/check.cjs enforces it
+  MS.version = "2.0.3"; // keep equal to manifest.json; scripts/check.cjs enforces it
 
   // Tests (and only tests) may preset MS.config before the scripts load.
   MS.config = Object.assign({

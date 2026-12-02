@@ -2,7 +2,7 @@
 
 <img src="extension/icons/icon128.png" width="96" height="96" alt="">
 
-# Media Saver for Telegram Web
+# Media Saver
 
 Save photos, videos, GIFs, stories and voice messages from Telegram Web, including chats that turn off saving.
 Save a whole chat's media into one folder, or forward any item as a copy.
@@ -13,7 +13,7 @@ Save a whole chat's media into one folder, or forward any item as a copy.
 
 </div>
 
-> Unofficial. Not affiliated with, endorsed by, or connected to Telegram.
+> An independent, open-source project. Not affiliated with, endorsed by, or connected to Telegram.
 
 ## What it does
 
@@ -123,6 +123,6 @@ The short version: no permissions, no new network destinations, no remote code o
 
 Copyright © 2026 Aman Tripathi.
 
-Media Saver for Telegram Web is free software under the [GNU General Public License v3.0](LICENSE). You can use, study, change and share it. If you share a changed version, or an extension built from this code, you must release its source code under the same license.
+Media Saver is free software under the [GNU General Public License v3.0](LICENSE). You can use, study, change and share it. If you share a changed version, or an extension built from this code, you must release its source code under the same license.
 
 **Name and icon.** The license covers the code, not the Media Saver name or its icon. If you publish a fork, give it its own name and icon, so nobody mistakes it for Media Saver.

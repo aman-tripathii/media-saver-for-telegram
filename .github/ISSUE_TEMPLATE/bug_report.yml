@@ -1,0 +1,63 @@
+name: Bug report
+description: Something in Media Saver is not working as it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please [search existing issues](https://github.com/aman-tripathii/media-saver-for-telegram/issues) first, in case it is already known.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you click, what did you expect, and what happened instead?
+      placeholder: I hovered a video and clicked Save, and the panel showed "Failed" after a few seconds.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a chat on web.telegram.org/a/
+        2. Hover a video
+        3. Click Save
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of Media Saver?
+      options:
+        - Viewer buttons (Save, Save everything, Forward)
+        - Hover buttons in the chat
+        - Save selected or Forward selected
+        - Send to open chat
+        - Download manager panel
+        - Stories or voice messages
+        - Something else
+    validations:
+      required: true
+  - type: dropdown
+    id: telegram
+    attributes:
+      label: Telegram Web version
+      options:
+        - web.telegram.org/a/
+        - web.telegram.org/k/
+        - Both
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Extension and browser version
+      placeholder: Media Saver 2.0.2, Chrome 131 on macOS
+    validations:
+      required: true
+  - type: textarea
+    id: console
+    attributes:
+      label: Console messages
+      description: In DevTools (F12, Console tab), copy any lines that start with [Media Saver].
+      render: text

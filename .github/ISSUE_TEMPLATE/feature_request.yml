@@ -1,0 +1,23 @@
+name: Feature request
+description: An idea that would make Media Saver more useful.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe the task, and what gets in your way today.
+      placeholder: I save every photo from a channel each week, and selecting them one screen at a time is slow.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+      description: How you picture it working. Rough is fine.
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        Media Saver requests no browser permissions and sends nothing anywhere except Telegram's own media addresses. Ideas that need permissions, servers or tracking will not be built.

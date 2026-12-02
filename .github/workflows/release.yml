@@ -1,0 +1,33 @@
+name: Release
+
+# Pushing a tag such as v1.0.0 runs the tests, builds the zip from that exact
+# commit, and attaches it to a GitHub release with its SHA-256 checksum.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    # Pinned: ubuntu-latest moved to 26.04, which Playwright 1.58 cannot install browsers on.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright-core install --with-deps chromium
+      - run: npm run check
+      - run: npm test
+      - name: Check tag matches manifest version
+        run: test "v$(node -p "require('./extension/manifest.json').version")" = "$GITHUB_REF_NAME"
+      - run: npm run build
+      - run: cd dist && sha256sum *.zip > SHA256SUMS.txt
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip dist/SHA256SUMS.txt --title "$GITHUB_REF_NAME" --generate-notes

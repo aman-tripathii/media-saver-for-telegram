@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/aman-tripathii/media-saver-for-telegram/security/advisories/new
+    about: Please report security or privacy problems privately, not in a public issue.
+  - name: Contributing guide
+    url: https://github.com/aman-tripathii/media-saver-for-telegram/blob/main/CONTRIBUTING.md
+    about: How to set up, run the tests and open a pull request.

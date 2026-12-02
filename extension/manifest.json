@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Media Saver for Telegram Web (Unofficial)",
+  "short_name": "Media Saver",
+  "version": "2.0.2",
+  "description": "Save photos, videos, GIFs and voice messages from Telegram Web, batch-download a chat's media, and forward items as copies.",
+  "homepage_url": "https://github.com/aman-tripathii/media-saver-for-telegram",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://web.telegram.org/*",
+        "https://webk.telegram.org/*",
+        "https://webz.telegram.org/*"
+      ],
+      "js": [
+        "src/core.js",
+        "src/i18n.js",
+        "src/names.js",
+        "src/fetch.js",
+        "src/jobs.js",
+        "src/sites.js",
+        "src/chat.js",
+        "src/ui.js",
+        "src/panel.js",
+        "src/toolbar.js",
+        "src/hover.js",
+        "src/selectbar.js",
+        "src/batch.js",
+        "src/forward.js",
+        "src/main.js"
+      ],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    }
+  ],
+  "minimum_chrome_version": "114"
+}

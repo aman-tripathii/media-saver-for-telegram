@@ -71,7 +71,7 @@ Media Saver is an independent project and is not affiliated with, endorsed by, o
 | Small promo tile | `promo-small.jpg` | 440×280 |
 | Marquee promo tile | `promo-marquee.jpg` | 1400×560 (optional; used if Google features the extension) |
 
-Screenshots show the real extension running on a neutral mock chat with illustrated photos. Regenerate them with `node scripts/store-assets.cjs`.
+Screenshots show the real extension running on a neutral mock chat. The photos in them are CC0 (sources: `design/photos/SOURCES.md`). Regenerate them with `node scripts/store-assets.cjs`.
 
 ## Links
 

@@ -9,6 +9,8 @@ Save a whole chat's media into one folder, or forward any item as a copy.
 
 **Chrome extension · zero permissions · no servers of its own · GPL-3.0 licensed**
 
+[Website](https://getmediasaver.vercel.app) · [Download the latest release](https://github.com/aman-tripathii/media-saver-for-telegram/releases/latest)
+
 </div>
 
 > Unofficial. Not affiliated with, endorsed by, or connected to Telegram.

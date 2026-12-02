@@ -71,3 +71,7 @@ Add the language to `STRINGS` and `NAMES` in `extension/src/i18n.js`. Keep every
 1. Bump `version` in `extension/manifest.json`, `package.json` and `MS.version` in `extension/src/core.js`.
 2. Commit, then tag `vX.Y.Z` and push the tag.
 3. The Release workflow tests, builds the zip from that commit, and publishes it with `SHA256SUMS.txt`.
+
+## Website (maintainers)
+
+`site/` is a static page with no build step, deployed on Vercel (project Root Directory: `site`). Preview it with any static server, for example `python3 -m http.server -d site`. Deploy with `vercel deploy --prod` from the repository root. `site/vercel.json` holds the security headers; keep its CSP in step with what the page loads.
